@@ -1,55 +1,63 @@
 # mugenshobo
 
-無間書房（熊本発の文芸同人サークル）の公式 Web サイト用の静的コンテンツを置いたリポジトリです。
+無間書房の Web サイトです（GitHub リポジトリの説明どおり）。熊本発の文芸同人サークル「無間書房」の紹介・刊行物・連絡先を載せた静的サイトのソースを置いています。
 
-## 公開URL
+## 公開URL・デモ
 
-- https://mugenshobo.com（リポジトリ直下の `CNAME` に記載のカスタムドメイン。GitHub リポジトリは GitHub Pages 有効）
+| URL | 状態（2026-12-10 時点で `curl` 確認） |
+| --- | --- |
+| **https://mugenshobo.com/** | HTTP 200（GitHub Pages、`CNAME` および Pages API の `html_url` と一致） |
+| https://atohsaaa.github.io/mugenshobo/ | HTTP 301 → `https://mugenshobo.com/`（カスタムドメインへリダイレクト） |
 
-GitHub Pages のデフォルト URL（`https://<ユーザー名>.github.io/<リポジトリ名>/`）でも配信される可能性がありますが、このリポジトリ内からその URL は確認できません。
+GitHub Pages の設定（`gh api repos/ATOHSaaa/mugenshobo/pages`）:
+
+- 配信元: ブランチ `main`、パス `/`
+- カスタムドメイン: `mugenshobo.com`
+- HTTPS 強制: 有効
+
+閲覧時は **https://mugenshobo.com/** を使うのがよいです。
 
 ## 主な機能
 
-サイト（`index.html`）は次の構成です。
+サイト（`index.html`）の構成:
 
-- **トップ**: サークル名・紹介文（アンカー付きヘッダーから各セクションへ移動）
-- **刊行物**: 刊行物の表紙画像と、[BOOTH](https://mugenshobo.booth.pm/items/1636671) 上の商品ページへのリンク
-- **同人**: メンバー「あとーす」のプロフィール画像と、X（旧 Twitter）アカウントへのリンク
-- **連絡**: 問い合わせ用メールアドレス（`info@mugenshobo.com`）
+- **トップ**: サークル名・紹介文。ヘッダーから各セクション（`#works` / `#member` / `#contact`）へジャンプ
+- **刊行物**: 表紙画像（`src/lazurite6.jpeg`）と [BOOTH の商品ページ](https://mugenshobo.booth.pm/items/1636671) へのリンク
+- **同人**: メンバー「あとーす」の画像（`src/atohs.jpg`）と X アカウントへのリンク
+- **連絡**: `info@mugenshobo.com`
 
-見た目は `style.css` で定義されています（フルスクリーンのヒーロー画像・アニメーション付きグラデーション、レスポンシブ向けのメディアクエリなど）。
+スタイルは `style.css`（ヒーロー背景 `src/cover.jpeg`、グラデーションアニメーション、幅 600px 以下のレスポンシブ調整など）。
 
 ## 使い方
 
-一般利用者向けには、上記の公開 URL をブラウザで開いて閲覧します。更新作業は HTML・CSS・`src/` 内の画像を編集し、GitHub Pages の配信元ブランチ（通常は `main`）へ反映します。
+- **閲覧**: 上記の公開 URL をブラウザで開く
+- **更新**: `index.html`・`style.css`・`src/` の画像を編集し、`main` に push すると GitHub Pages に反映される（Pages の配信元は `main` / `/`）
 
 ## ローカルでの動かし方
 
-ビルドツールや `package.json` は含まれていません。静的ファイルのまま配信できます。
-
-1. リポジトリを clone する。
+ビルド手順や `package.json` はありません。
 
 ```bash
 git clone https://github.com/ATOHSaaa/mugenshobo.git
 cd mugenshobo
 ```
 
-2. 次のいずれかでプレビューする。
+プレビュー:
 
-- ブラウザで `index.html` を直接開く
-- 簡易 HTTP サーバーを使う（例: Python 3 が入っている環境）
+- `index.html` をブラウザで直接開く、または
+- 簡易 HTTP サーバー（例）:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-ブラウザで http://localhost:8000 を開く。
+http://localhost:8000 を開く。
 
 ## 使っている技術
 
-- HTML5
-- CSS3（Google Fonts の [BIZ UDPMincho](https://fonts.google.com/specimen/BIZ+UDPMincho) を利用）
-- 画像アセット（`src/`）
+- HTML / CSS
+- [Google Fonts — BIZ UDPMincho](https://fonts.google.com/specimen/BIZ+UDPMincho)（見出し `h2`）
+- GitHub Pages（カスタムドメイン `mugenshobo.com`）
 
 ## 作者
 
